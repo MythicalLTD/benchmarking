@@ -35,7 +35,8 @@ export class CliError extends Error {}
 export const HELP_TEXT = `Usage: bench [target] [options]
 
 Panel targets (HTTP load against the panel API):
-  panel:pterodactyl          Benchmark the Pterodactyl panel
+  panel:pterodactyl          Benchmark the Pterodactyl panel (latest, 2.x)
+  panel:pterodactyl-v1       Benchmark the Pterodactyl panel 1.x (v1.15.3)
   panel:pelican              Benchmark the Pelican panel
   panel:featherpanel (default) Benchmark the FeatherPanel panel
   panel:hydrodactyl          Benchmark the Hydrodactyl panel

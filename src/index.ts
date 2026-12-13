@@ -18,8 +18,13 @@ type SuiteConfig = Pick<CliConfig, 'scenarioOptions' | 'variants' | 'pull'>;
 type PanelBuild = (options: CliConfig['stack'], config: SuiteConfig) => Suite;
 type DaemonBuild = (options: CliConfig['stack'] & CliConfig['daemon'], config: SuiteConfig) => Suite;
 
+// Pterodactyl 2.x is a breaking release; keep benchmarking the last 1.x alongside it.
+const PTERODACTYL_V1_IMAGE = 'ghcr.io/pterodactyl/panel:v1.15.3';
+
 const PANELS: Record<string, PanelBuild> = {
   pterodactyl: (panel, config) => pterodactylSuite({ panel, ...config }),
+  'pterodactyl-v1': (panel, config) =>
+    pterodactylSuite({ panel: { ...panel, name: 'pterodactyl-v1', image: panel.image ?? PTERODACTYL_V1_IMAGE }, ...config }),
   pelican: (panel, config) => pelicanSuite({ panel, ...config }),
   featherpanel: (panel, config) => featherpanelSuite({ panel, ...config }),
   hydrodactyl: (panel, config) => hydrodactylSuite({ panel, ...config }),

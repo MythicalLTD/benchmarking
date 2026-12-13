@@ -57,7 +57,8 @@ be told apart:
 Pick a target as the first argument (defaults to `panel:featherpanel`):
 
 ```sh
-pnpm run bench panel:pterodactyl  # bench the Pterodactyl panel
+pnpm run bench panel:pterodactyl  # bench the Pterodactyl panel (latest, 2.x)
+pnpm run bench panel:pterodactyl-v1 # bench the Pterodactyl panel 1.x (v1.15.3)
 pnpm run bench panel:pelican      # bench the Pelican panel
 pnpm run bench panel:featherpanel # bench the FeatherPanel panel
 pnpm run bench panel:hydrodactyl  # bench the Hydrodactyl panel

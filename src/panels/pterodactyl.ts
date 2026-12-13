@@ -12,6 +12,8 @@ export interface PterodactylCredentials {
 }
 
 export interface PterodactylPanelOptions {
+  /** Target name; also picks the host port and the report key. Defaults to 'pterodactyl'. */
+  readonly name?: string;
   readonly composeFile?: string;
   readonly project?: string;
   readonly host?: string;
@@ -37,7 +39,7 @@ const DEFAULT_COMPOSE_FILE = path.resolve(
 );
 
 export class PterodactylPanel extends DockerPanel {
-  readonly name = 'pterodactyl';
+  readonly name: string;
 
   private readonly host: string;
   private port: number;
@@ -54,6 +56,7 @@ export class PterodactylPanel extends DockerPanel {
 
   constructor(options: PterodactylPanelOptions = {}) {
     super();
+    this.name = options.name ?? 'pterodactyl';
     this.host = options.host ?? 'localhost';
     this.port = options.port ?? benchPort(this.kind, this.name);
     this.portPinned = options.port !== undefined;
@@ -70,7 +73,7 @@ export class PterodactylPanel extends DockerPanel {
     }
     this.compose = {
       file: options.composeFile ?? DEFAULT_COMPOSE_FILE,
-      project: options.project ?? 'pterodactyl-panel-bench',
+      project: options.project ?? `${this.name}-panel-bench`,
       env,
     };
   }

@@ -12,6 +12,7 @@ const PORT_SLOT_TABLE: Readonly<Record<string, number>> = {
   'panel:pelican': 2,
   'panel:featherpanel': 4,
   'panel:hydrodactyl': 5,
+  'panel:pterodactyl-v1': 6,
   'daemon:pterodactyl': 7,
   'daemon:pelican': 8,
   'daemon:featherwings': 9,
