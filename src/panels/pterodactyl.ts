@@ -155,7 +155,25 @@ export class PterodactylPanel extends DockerPanel {
     }
   }
 
+  // Pterodactyl 2.x images no longer migrate on startup ("migrations are deliberately explicit"),
+  // so run them here. On 1.x images the entrypoint already migrated and this is a no-op.
+  private async migrate(): Promise<void> {
+    console.log(colors.dim('  running database migrations...'));
+    const result = await composeExec(this.compose, this.serviceName, [
+      'php',
+      'artisan',
+      'migrate',
+      '--seed',
+      '--force',
+      '--no-interaction',
+    ]);
+    if (result.code !== 0) {
+      throw new Error(`migrations failed (exit ${result.code}): ${result.stderr.trim() || result.stdout.trim()}`);
+    }
+  }
+
   private async seedAdminUser(): Promise<void> {
+    await this.migrate();
     console.log(colors.dim(`  seeding admin user '${this.credentials.username}' via panel CLI...`));
     const result = await composeExec(this.compose, this.serviceName, [
       'php',
@@ -176,7 +194,7 @@ export class PterodactylPanel extends DockerPanel {
       '--no-interaction',
     ]);
 
-    if (result.code !== 0 && !/exist|taken|already/i.test(result.stderr + result.stdout)) {
+    if (result.code !== 0 && !/already (been taken|exists)/i.test(result.stderr + result.stdout)) {
       throw new Error(
         `failed to seed admin user (exit ${result.code}): ${result.stderr.trim() || result.stdout.trim()}`,
       );

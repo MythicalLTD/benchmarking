@@ -190,7 +190,7 @@ export class HydrodactylPanel extends DockerPanel {
       '--no-interaction',
     ]);
 
-    if (result.code !== 0 && !/exist|taken|already/i.test(result.stderr + result.stdout)) {
+    if (result.code !== 0 && !/already (been taken|exists)/i.test(result.stderr + result.stdout)) {
       throw new Error(
         `failed to seed admin user (exit ${result.code}): ${result.stderr.trim() || result.stdout.trim()}`,
       );
