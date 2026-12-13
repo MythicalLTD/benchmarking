@@ -1,0 +1,445 @@
+{
+  "target": "panel:featherpanel",
+  "kind": "panel",
+  "version": "1.5.8",
+  "startedAt": "2026-12-13T09:21:45.005Z",
+  "notes": [
+    "the cpu/memory limit and the resource samples cover the 'backend' container only: mysql, redis run unlimited and unmeasured, so panels that push work into them get that work for free in these numbers"
+  ],
+  "image": {
+    "ref": "ghcr.io/mythicalltd/featherpanel-backend:dev",
+    "id": "sha256:d2b54adfb25106235a78495ca9d921cecac4347f2c729c23bceb61f1fc40ad6b",
+    "sizeBytes": 359420042
+  },
+  "variants": [
+    {
+      "limit": {
+        "cpus": 1
+      },
+      "startupMs": 17706.491925999988,
+      "idle": {
+        "cpuMs": 0.697,
+        "windowMs": 3006,
+        "cpuPercentMean": 0.023186959414504323,
+        "cpuPercentMax": 0.04910536779324056,
+        "heapMbMean": 119.62109375,
+        "heapMbMax": 119.62109375,
+        "samples": 7
+      },
+      "results": [
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "settings (unauth)",
+            "operation": "health",
+            "auth": "unauthenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 8508,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10035.781038,
+          "throughput": 847.7666030959493,
+          "latency": {
+            "min": 3.788441,
+            "max": 99.203378,
+            "mean": 37.67211000481893,
+            "p50": 37.771915,
+            "p90": 46.75931,
+            "p95": 50.057328999999996,
+            "p99": 58.059469
+          },
+          "statusCounts": {
+            "200": 8508
+          },
+          "resources": {
+            "cpuMs": 6983.952,
+            "windowMs": 10051,
+            "cpuPercentMean": 69.48514575664113,
+            "cpuPercentMax": 83.0606361829026,
+            "heapMbMean": 145.7353515625,
+            "heapMbMax": 154.1328125,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 0.8205949081698694
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "account (auth)",
+            "operation": "account",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 8482,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10038.463661,
+          "throughput": 844.9500129141326,
+          "latency": {
+            "min": 5.286465,
+            "max": 90.09012399999999,
+            "mean": 37.79137476267387,
+            "p50": 37.994793,
+            "p90": 46.851762,
+            "p95": 50.209655,
+            "p99": 56.626888
+          },
+          "statusCounts": {
+            "200": 8482
+          },
+          "resources": {
+            "cpuMs": 6944.99,
+            "windowMs": 10054,
+            "cpuPercentMean": 69.0768848219614,
+            "cpuPercentMax": 76.86699801192843,
+            "heapMbMean": 141.4935546875,
+            "heapMbMax": 142.625,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 0.8185167157628467
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "list servers (auth)",
+            "operation": "listServers",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 6714,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10051.094592,
+          "throughput": 667.986947943351,
+          "latency": {
+            "min": 3.249904,
+            "max": 108.675815,
+            "mean": 47.780034574173484,
+            "p50": 48.232039,
+            "p90": 58.598983,
+            "p95": 63.084605,
+            "p99": 76.918059
+          },
+          "statusCounts": {
+            "200": 6714
+          },
+          "resources": {
+            "cpuMs": 5944.82,
+            "windowMs": 10066,
+            "cpuPercentMean": 59.05841446453407,
+            "cpuPercentMax": 111.26494023904381,
+            "heapMbMean": 144.76785714285714,
+            "heapMbMax": 146.296875,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 0.885088769833979
+        }
+      ]
+    },
+    {
+      "limit": {
+        "cpus": 2
+      },
+      "startupMs": 19696.709611,
+      "idle": {
+        "cpuMs": 0.81,
+        "windowMs": 3005,
+        "cpuPercentMean": 0.02695507487520799,
+        "cpuPercentMax": 0.06031746031746032,
+        "heapMbMean": 123.8203125,
+        "heapMbMax": 123.8203125,
+        "samples": 7
+      },
+      "results": [
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "settings (unauth)",
+            "operation": "health",
+            "auth": "unauthenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 13668,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10022.139982,
+          "throughput": 1363.7805922236219,
+          "latency": {
+            "min": 2.08554,
+            "max": 64.682983,
+            "mean": 23.4318895356307,
+            "p50": 22.947015,
+            "p90": 32.256872,
+            "p95": 35.424401,
+            "p99": 42.055426
+          },
+          "statusCounts": {
+            "200": 13668
+          },
+          "resources": {
+            "cpuMs": 13357.619,
+            "windowMs": 10039,
+            "cpuPercentMean": 133.0572666600259,
+            "cpuPercentMax": 199.30099206349206,
+            "heapMbMean": 138.0197265625,
+            "heapMbMax": 148.046875,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 0.9770934284484399
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "account (auth)",
+            "operation": "account",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 13354,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10035.03897,
+          "throughput": 1330.7372337987044,
+          "latency": {
+            "min": 1.823616,
+            "max": 58.414543,
+            "mean": 24.000300989666027,
+            "p50": 23.477662,
+            "p90": 32.705365,
+            "p95": 35.685058999999995,
+            "p99": 43.043668
+          },
+          "statusCounts": {
+            "200": 13354
+          },
+          "resources": {
+            "cpuMs": 13510.82,
+            "windowMs": 10053,
+            "cpuPercentMean": 134.39590172087935,
+            "cpuPercentMax": 149.4882703777336,
+            "heapMbMean": 137.21875,
+            "heapMbMax": 138.234375,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 1.0115403778884826
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "list servers (auth)",
+            "operation": "listServers",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 15305,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10012.912794,
+          "throughput": 1528.5262455467662,
+          "latency": {
+            "min": 1.7946710000000001,
+            "max": 71.81702700000001,
+            "mean": 20.915729302515643,
+            "p50": 19.742201,
+            "p90": 30.580706,
+            "p95": 35.201367999999995,
+            "p99": 42.974779
+          },
+          "statusCounts": {
+            "200": 15305
+          },
+          "resources": {
+            "cpuMs": 17882.387,
+            "windowMs": 10030,
+            "cpuPercentMean": 178.2890029910269,
+            "cpuPercentMax": 199.98,
+            "heapMbMean": 115.3869140625,
+            "heapMbMax": 130.54296875,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 1.1682249856902982
+        }
+      ]
+    },
+    {
+      "limit": {
+        "cpus": 4
+      },
+      "startupMs": 17686.01385400002,
+      "idle": {
+        "cpuMs": 17.648,
+        "windowMs": 3004,
+        "cpuPercentMean": 0.5874833555259653,
+        "cpuPercentMax": 3.391650099403578,
+        "heapMbMean": 123.69921875,
+        "heapMbMax": 123.69921875,
+        "samples": 7
+      },
+      "results": [
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "settings (unauth)",
+            "operation": "health",
+            "auth": "unauthenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 18764,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10016.587048,
+          "throughput": 1873.2927603066742,
+          "latency": {
+            "min": 2.0910059999999997,
+            "max": 52.396673,
+            "mean": 17.068534201822754,
+            "p50": 16.614045,
+            "p90": 25.715542,
+            "p95": 28.522285,
+            "p99": 34.721866
+          },
+          "statusCounts": {
+            "200": 18764
+          },
+          "resources": {
+            "cpuMs": 23186.889,
+            "windowMs": 10037,
+            "cpuPercentMean": 231.01413769054497,
+            "cpuPercentMax": 256.9802371541502,
+            "heapMbMean": 136.2640625,
+            "heapMbMax": 173.9140625,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 1.232568924302167
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "account (auth)",
+            "operation": "account",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 20576,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10019.031997,
+          "throughput": 2053.691415114861,
+          "latency": {
+            "min": 1.786958,
+            "max": 62.870023999999994,
+            "mean": 15.56356116145024,
+            "p50": 15.026458,
+            "p90": 23.229633999999997,
+            "p95": 25.784862,
+            "p99": 31.225398000000002
+          },
+          "statusCounts": {
+            "200": 20576
+          },
+          "resources": {
+            "cpuMs": 24809.118,
+            "windowMs": 10037,
+            "cpuPercentMean": 247.1766264820165,
+            "cpuPercentMax": 258.5166666666667,
+            "heapMbMean": 125.355078125,
+            "heapMbMax": 127.4921875,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 1.202865099903084
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "list servers (auth)",
+            "operation": "listServers",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 17456,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10016.186458,
+          "throughput": 1742.7790579974444,
+          "latency": {
+            "min": 2.659027,
+            "max": 82.034781,
+            "mean": 18.34371853929864,
+            "p50": 17.8724,
+            "p90": 24.011871,
+            "p95": 26.461516,
+            "p99": 32.434711
+          },
+          "statusCounts": {
+            "200": 17456
+          },
+          "resources": {
+            "cpuMs": 20397.366,
+            "windowMs": 10034,
+            "cpuPercentMean": 203.28249950169425,
+            "cpuPercentMax": 209.51093439363814,
+            "heapMbMean": 126.7126953125,
+            "heapMbMax": 128.625,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 1.1651247662755801
+        }
+      ]
+    }
+  ]
+}
