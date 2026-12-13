@@ -1,6 +1,6 @@
 services:
   backend:
-    image: ${FEATHERPANEL_IMAGE:-ghcr.io/mythicalltd/featherpanel-backend:latest}
+    image: ${FEATHERPANEL_IMAGE:-ghcr.io/mythicalltd/featherpanel-backend:dev}
     restart: unless-stopped
     cpus: ${FEATHERPANEL_CPUS:-0}
     mem_limit: ${FEATHERPANEL_MEM:-0}
@@ -32,7 +32,7 @@ services:
         condition: service_started
 
   mysql:
-    image: mariadb:11
+    image: mariadb:12
     restart: unless-stopped
     environment:
       - TZ=Etc/UTC
@@ -47,6 +47,6 @@ services:
       retries: 30
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: unless-stopped
     command: redis-server --requirepass featherpanel
