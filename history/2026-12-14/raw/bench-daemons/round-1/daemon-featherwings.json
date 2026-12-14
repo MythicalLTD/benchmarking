@@ -1,0 +1,2792 @@
+{
+  "target": "daemon:featherwings",
+  "kind": "daemon",
+  "version": "1.5.3",
+  "startedAt": "2026-12-14T20:19:18.905Z",
+  "notes": [
+    "compress uses single-threaded pgzip; decompress checks archive size before extracting",
+    "sentry error reporting is disabled in the benchmark config",
+    "archive tasks run warm: the warmup run pulls the tree into page cache, so they compare codecs rather than cold-disk reads",
+    "decompress is benchmarked for formats a daemon cannot create, so zip decompress is comparable even where zip compress is not",
+    "large directory listings are timed one at a time rather than driven by a load generator, and run warm: the warmup run pulls the entries and inodes into cache, so they compare readdir/stat and serialisation rather than cold metadata reads"
+  ],
+  "image": {
+    "ref": "ghcr.io/mythicalltd/featherwings:latest",
+    "id": "sha256:32bac7a536d19cf0592e93b839402f93e1bb494b2326ba4234975eab5e5a5cf4",
+    "sizeBytes": 22599537
+  },
+  "variants": [
+    {
+      "limit": {
+        "cpus": 1
+      },
+      "startupMs": 6450.676177000161,
+      "idle": {
+        "cpuMs": 0,
+        "windowMs": 3004,
+        "cpuPercentMean": 0,
+        "cpuPercentMax": 0,
+        "heapMbMean": 33.890625,
+        "heapMbMax": 33.890625,
+        "samples": 7
+      },
+      "results": [
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "system info",
+            "operation": "system",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 6045,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10040.510589,
+          "throughput": 602.0610153653611,
+          "latency": {
+            "min": 15.373467999999999,
+            "max": 122.888576,
+            "mean": 53.10638724532678,
+            "p50": 54.198244,
+            "p90": 71.13600100000001,
+            "p95": 77.06103,
+            "p99": 90.262531
+          },
+          "statusCounts": {
+            "200": 6045
+          },
+          "resources": {
+            "cpuMs": 4362.482,
+            "windowMs": 10065,
+            "cpuPercentMean": 43.34308991554893,
+            "cpuPercentMax": 45.98457142857143,
+            "heapMbMean": 34.6302734375,
+            "heapMbMax": 35.64453125,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 0.7216678246484698
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "list directory (50 entries)",
+            "operation": "listDirectory",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            },
+            "params": {
+              "entries": 50
+            }
+          },
+          "ok": 8928,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10056.90427,
+          "throughput": 887.7483329171631,
+          "latency": {
+            "min": 0.989094,
+            "max": 205.65111199999998,
+            "mean": 35.99924106350791,
+            "p50": 21.644538,
+            "p90": 77.44714,
+            "p95": 84.59622399999999,
+            "p99": 101.004883
+          },
+          "statusCounts": {
+            "200": 8928
+          },
+          "resources": {
+            "cpuMs": 10053.717,
+            "windowMs": 10084,
+            "cpuPercentMean": 99.69969258230861,
+            "cpuPercentMax": 160.17307692307693,
+            "heapMbMean": 35.197916666666664,
+            "heapMbMax": 42.73046875,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 1.126088373655914
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 10,
+            "warmup": true,
+            "name": "list directory (5000 entries)",
+            "operation": "listDirectory",
+            "params": {
+              "entries": 5000
+            }
+          },
+          "ok": 10,
+          "failed": 0,
+          "runsMs": [
+            80.09496399993077,
+            85.47122299997136,
+            82.99878299981356,
+            78.1387640000321,
+            76.04140400001779,
+            77.36559500033036,
+            81.29484999971464,
+            83.15033899992704,
+            79.58079400006682,
+            82.65778200002387
+          ],
+          "stats": {
+            "min": 76.04140400001779,
+            "max": 85.47122299997136,
+            "mean": 80.67944979998283,
+            "median": 80.6949069998227
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "200": 10
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 83.535,
+            "windowMs": 85,
+            "cpuPercentMean": 98.27647058823528,
+            "cpuPercentMax": 98.27647058823528,
+            "heapMbMean": 41.51171875,
+            "heapMbMax": 41.51171875,
+            "samples": 2
+          },
+          "cpuMsPerRun": 83.535
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 10,
+            "warmup": true,
+            "name": "list directory (50000 entries)",
+            "operation": "listDirectory",
+            "params": {
+              "entries": 50000
+            }
+          },
+          "ok": 10,
+          "failed": 0,
+          "runsMs": [
+            969.3388120001182,
+            934.306588999927,
+            960.4730269997381,
+            972.3872320000082,
+            931.0899370000698,
+            927.5325990002602,
+            940.9170530000702,
+            949.0524560003541,
+            936.6258659996092,
+            956.1478949999437
+          ],
+          "stats": {
+            "min": 927.5325990002602,
+            "max": 972.3872320000082,
+            "mean": 947.7871466000099,
+            "median": 944.9847545002121
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "200": 10
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 951.972,
+            "windowMs": 983,
+            "cpuPercentMean": 96.84354018311292,
+            "cpuPercentMax": 106.32380952380952,
+            "heapMbMean": 70.1298828125,
+            "heapMbMax": 88.1484375,
+            "samples": 5
+          },
+          "cpuMsPerRun": 951.972
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "download file (4 KiB)",
+            "operation": "fileContents",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            },
+            "params": {
+              "file": "small"
+            }
+          },
+          "ok": 112327,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10005.881559000001,
+          "throughput": 11226.097304636303,
+          "latency": {
+            "min": 0.098508,
+            "max": 59.687497,
+            "mean": 2.8473851820310325,
+            "p50": 1.255023,
+            "p90": 3.134295,
+            "p95": 4.784353,
+            "p99": 51.091218
+          },
+          "statusCounts": {
+            "200": 112327
+          },
+          "resources": {
+            "cpuMs": 10047.972,
+            "windowMs": 10070,
+            "cpuPercentMean": 99.78125124131083,
+            "cpuPercentMax": 102.19025844930418,
+            "heapMbMean": 34.905877976190474,
+            "heapMbMax": 35.375,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 0.08945286529507598
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "download file (8 MiB)",
+            "operation": "fileContents",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 8,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 681,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10065.548359999999,
+          "throughput": 67.65652259009165,
+          "latency": {
+            "min": 17.68147,
+            "max": 316.788538,
+            "mean": 118.06488036123353,
+            "p50": 107.968311,
+            "p90": 183.815145,
+            "p95": 196.054174,
+            "p99": 266.875352
+          },
+          "statusCounts": {
+            "200": 681
+          },
+          "resources": {
+            "cpuMs": 10088.679,
+            "windowMs": 10089,
+            "cpuPercentMean": 99.99681831697889,
+            "cpuPercentMax": 162.11666666666667,
+            "heapMbMean": 34.283854166666664,
+            "heapMbMax": 34.91015625,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 14.814506607929516
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "chmod file",
+            "operation": "chmod",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 150495,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10004.224451,
+          "throughput": 15043.145097065155,
+          "latency": {
+            "min": 0.0764,
+            "max": 86.329427,
+            "mean": 2.1246513049536344,
+            "p50": 0.896212,
+            "p90": 1.786861,
+            "p95": 2.766859,
+            "p99": 50.150293999999995
+          },
+          "statusCounts": {
+            "204": 150495
+          },
+          "resources": {
+            "cpuMs": 10046.681,
+            "windowMs": 10077,
+            "cpuPercentMean": 99.69912672422349,
+            "cpuPercentMax": 103.17023809523809,
+            "heapMbMean": 33.83203125,
+            "heapMbMax": 35.0234375,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 0.06675757334130702
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 100 MiB tree (tar.gz)",
+            "operation": "compress",
+            "params": {
+              "tree": "100m",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            197.6432429999113,
+            201.2682069996372,
+            217.5770270000212,
+            206.6619599997066,
+            215.97227200027555
+          ],
+          "stats": {
+            "min": 197.6432429999113,
+            "max": 217.5770270000212,
+            "mean": 207.82454179991038,
+            "median": 206.6619599997066
+          },
+          "bytes": 104660992,
+          "mbPerSec": 482.9747090376076,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 209.704,
+            "windowMs": 210,
+            "cpuPercentMean": 99.85904761904763,
+            "cpuPercentMax": 99.85904761904763,
+            "heapMbMean": 37.328125,
+            "heapMbMax": 37.328125,
+            "samples": 2
+          },
+          "cpuMsPerRun": 209.704
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 1 GiB tree (tar.gz)",
+            "operation": "compress",
+            "params": {
+              "tree": "1g",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            2133.0684250001796,
+            2134.3302110000513,
+            2172.7321620001458,
+            2108.506982000079,
+            2138.829490000382
+          ],
+          "stats": {
+            "min": 2108.506982000079,
+            "max": 2172.7321620001458,
+            "mean": 2137.4934540001677,
+            "median": 2134.3302110000513
+          },
+          "bytes": 1073774592,
+          "mbPerSec": 479.7904488828769,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 2138.076,
+            "windowMs": 2137,
+            "cpuPercentMean": 100.05035095928872,
+            "cpuPercentMax": 103.50316205533596,
+            "heapMbMean": 64.20486111111111,
+            "heapMbMax": 65.484375,
+            "samples": 10
+          },
+          "cpuMsPerRun": 2138.076
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 50k small files tree (tar.gz)",
+            "operation": "compress",
+            "params": {
+              "tree": "many",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            1602.8527600001544,
+            1614.5578189999796,
+            1592.9292239998467,
+            1644.2969230003655,
+            1628.7431739997119
+          ],
+          "stats": {
+            "min": 1592.9292239998467,
+            "max": 1644.2969230003655,
+            "mean": 1616.6759800000116,
+            "median": 1614.5578189999796
+          },
+          "bytes": 12800000,
+          "mbPerSec": 7.560603346841278,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 1618.614,
+            "windowMs": 1617,
+            "cpuPercentMean": 100.09981447124305,
+            "cpuPercentMax": 103.97035573122531,
+            "heapMbMean": 98.28013392857143,
+            "heapMbMax": 101.296875,
+            "samples": 8
+          },
+          "cpuMsPerRun": 1618.614
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 100 MiB tree (zip)",
+            "operation": "compress",
+            "params": {
+              "tree": "100m",
+              "format": "zip"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            84.299691000022,
+            84.87081300001591,
+            84.83007399970666,
+            83.43140399968252,
+            82.31097299978137
+          ],
+          "stats": {
+            "min": 82.31097299978137,
+            "max": 84.87081300001591,
+            "mean": 83.94859099984168,
+            "median": 84.299691000022
+          },
+          "bytes": 104660992,
+          "mbPerSec": 1184.019761116016,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 90.499,
+            "windowMs": 86,
+            "cpuPercentMean": 105.23139534883721,
+            "cpuPercentMax": 105.23139534883721,
+            "heapMbMean": 81.42578125,
+            "heapMbMax": 81.42578125,
+            "samples": 2
+          },
+          "cpuMsPerRun": 90.499
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 100 MiB archive (tar.gz)",
+            "operation": "decompress",
+            "params": {
+              "tree": "100m",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            490.83382700011134,
+            497.87373799970374,
+            487.6777010001242,
+            500.9410419999622,
+            496.0189080000855
+          ],
+          "stats": {
+            "min": 487.6777010001242,
+            "max": 500.9410419999622,
+            "mean": 494.6690431999974,
+            "median": 496.0189080000855
+          },
+          "bytes": 104660992,
+          "mbPerSec": 201.22720805631624,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 301.047,
+            "windowMs": 501,
+            "cpuPercentMean": 60.08922155688623,
+            "cpuPercentMax": 62.19798387096775,
+            "heapMbMean": 34.40625,
+            "heapMbMax": 34.40625,
+            "samples": 3
+          },
+          "cpuMsPerRun": 301.047
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 1 GiB archive (tar.gz)",
+            "operation": "decompress",
+            "params": {
+              "tree": "1g",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            6995.52662799973,
+            7036.466719000135,
+            7096.907756999601,
+            7026.291048000101,
+            6999.031588000245
+          ],
+          "stats": {
+            "min": 6995.52662799973,
+            "max": 7096.907756999601,
+            "mean": 7030.844747999962,
+            "median": 7026.291048000101
+          },
+          "bytes": 1073774592,
+          "mbPerSec": 145.74278847891887,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 3145.745,
+            "windowMs": 7049,
+            "cpuPercentMean": 44.62682650021279,
+            "cpuPercentMax": 102.49206349206348,
+            "heapMbMean": 34.40150669642857,
+            "heapMbMax": 34.4375,
+            "samples": 29
+          },
+          "cpuMsPerRun": 3145.745
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 50k small files archive (tar.gz)",
+            "operation": "decompress",
+            "params": {
+              "tree": "many",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            4604.894090000074,
+            4592.669917999767,
+            4540.705348000396,
+            4554.093295999803,
+            4616.525144999847
+          ],
+          "stats": {
+            "min": 4540.705348000396,
+            "max": 4616.525144999847,
+            "mean": 4581.777559399978,
+            "median": 4592.669917999767
+          },
+          "bytes": 12800000,
+          "mbPerSec": 2.657937859230366,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 4599.095,
+            "windowMs": 4639,
+            "cpuPercentMean": 99.1397930588489,
+            "cpuPercentMax": 101.90197628458499,
+            "heapMbMean": 34.4453125,
+            "heapMbMax": 34.4453125,
+            "samples": 20
+          },
+          "cpuMsPerRun": 4599.095
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 100 MiB archive (zip)",
+            "operation": "decompress",
+            "params": {
+              "tree": "100m",
+              "format": "zip"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            585.0097020003013,
+            583.7887069997378,
+            577.249642000068,
+            588.9139659996144,
+            590.7521150000393
+          ],
+          "stats": {
+            "min": 577.249642000068,
+            "max": 590.7521150000393,
+            "mean": 585.1428263999521,
+            "median": 585.0097020003013
+          },
+          "bytes": 104660992,
+          "mbPerSec": 170.61682850509135,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 303.626,
+            "windowMs": 591,
+            "cpuPercentMean": 51.37495769881556,
+            "cpuPercentMax": 60.95177865612648,
+            "heapMbMean": 36.122395833333336,
+            "heapMbMax": 36.2578125,
+            "samples": 4
+          },
+          "cpuMsPerRun": 303.626
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 1 GiB archive (zip)",
+            "operation": "decompress",
+            "params": {
+              "tree": "1g",
+              "format": "zip"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            7200.591886000242,
+            7253.756372999866,
+            7259.168759999797,
+            7183.176057999954,
+            7152.371838999912
+          ],
+          "stats": {
+            "min": 7152.371838999912,
+            "max": 7259.168759999797,
+            "mean": 7209.812983199954,
+            "median": 7200.591886000242
+          },
+          "bytes": 1073774592,
+          "mbPerSec": 142.21487152896051,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 3167.847,
+            "windowMs": 7222,
+            "cpuPercentMean": 43.86384657989477,
+            "cpuPercentMax": 103.84703557312254,
+            "heapMbMean": 48.796740301724135,
+            "heapMbMax": 49.1953125,
+            "samples": 30
+          },
+          "cpuMsPerRun": 3167.847
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "delete 100 MiB tree",
+            "operation": "deleteTree",
+            "params": {
+              "tree": "100m"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            341.16893199970946,
+            334.7235420001671,
+            348.23940300010145,
+            363.50863700034097,
+            356.64442000025883
+          ],
+          "stats": {
+            "min": 334.7235420001671,
+            "max": 363.50863700034097,
+            "mean": 348.8569868001156,
+            "median": 348.23940300010145
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 72.311,
+            "windowMs": 351,
+            "cpuPercentMean": 20.601424501424503,
+            "cpuPercentMax": 22.586734693877553,
+            "heapMbMean": 42.28125,
+            "heapMbMax": 42.28125,
+            "samples": 3
+          },
+          "cpuMsPerRun": 72.311
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "delete 1 GiB tree",
+            "operation": "deleteTree",
+            "params": {
+              "tree": "1g"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            3694.7075609997846,
+            3650.9640719997697,
+            4041.1515660001896,
+            3735.9769600001164,
+            4633.193877000362
+          ],
+          "stats": {
+            "min": 3650.9640719997697,
+            "max": 4633.193877000362,
+            "mean": 3951.1988072000445,
+            "median": 3735.9769600001164
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 686.982,
+            "windowMs": 3739,
+            "cpuPercentMean": 18.373415351698313,
+            "cpuPercentMax": 33.97688442211055,
+            "heapMbMean": 34.546875,
+            "heapMbMax": 34.546875,
+            "samples": 16
+          },
+          "cpuMsPerRun": 686.982
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "delete 50k small files tree",
+            "operation": "deleteTree",
+            "params": {
+              "tree": "many"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            8917.72921299981,
+            9225.35300800018,
+            8492.748964000028,
+            9254.18465099996,
+            8915.438004999887
+          ],
+          "stats": {
+            "min": 8492.748964000028,
+            "max": 9254.18465099996,
+            "mean": 8961.090768199972,
+            "median": 8917.72921299981
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 1512.296,
+            "windowMs": 8920,
+            "cpuPercentMean": 16.953991031390135,
+            "cpuPercentMax": 20.67391304347826,
+            "heapMbMean": 34.7890625,
+            "heapMbMax": 34.7890625,
+            "samples": 37
+          },
+          "cpuMsPerRun": 1512.296
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "upload file (256 MiB)",
+            "operation": "writeFile"
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            1735.6346799996682,
+            1829.0787519998848,
+            1811.0953259998932,
+            1696.8466550000012,
+            1710.9780729999766
+          ],
+          "stats": {
+            "min": 1696.8466550000012,
+            "max": 1829.0787519998848,
+            "mean": 1756.7266971998847,
+            "median": 1735.6346799996682
+          },
+          "bytes": 268435456,
+          "mbPerSec": 147.49647662032712,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 256.482,
+            "windowMs": 1738,
+            "cpuPercentMean": 14.757307249712316,
+            "cpuPercentMax": 93.24212598425197,
+            "heapMbMean": 34.85546875,
+            "heapMbMax": 34.85546875,
+            "samples": 7
+          },
+          "cpuMsPerRun": 256.482
+        }
+      ]
+    },
+    {
+      "limit": {
+        "cpus": 2
+      },
+      "startupMs": 879.2876049997285,
+      "idle": {
+        "cpuMs": 0,
+        "windowMs": 3003,
+        "cpuPercentMean": 0,
+        "cpuPercentMax": 0,
+        "heapMbMean": 34.19921875,
+        "heapMbMax": 34.19921875,
+        "samples": 7
+      },
+      "results": [
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "system info",
+            "operation": "system",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 6029,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10036.467313,
+          "throughput": 600.7093743224549,
+          "latency": {
+            "min": 11.691702999999999,
+            "max": 110.860241,
+            "mean": 53.21066094078624,
+            "p50": 53.728367999999996,
+            "p90": 71.645499,
+            "p95": 78.701898,
+            "p99": 92.695763
+          },
+          "statusCounts": {
+            "200": 6029
+          },
+          "resources": {
+            "cpuMs": 4353.733,
+            "windowMs": 10077,
+            "cpuPercentMean": 43.204654162945324,
+            "cpuPercentMax": 45.60395256916996,
+            "heapMbMean": 34.6275390625,
+            "heapMbMax": 35.32421875,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 0.7221318626637917
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "list directory (50 entries)",
+            "operation": "listDirectory",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            },
+            "params": {
+              "entries": 50
+            }
+          },
+          "ok": 18756,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10018.552347,
+          "throughput": 1872.1267654619162,
+          "latency": {
+            "min": 0.920945,
+            "max": 73.051585,
+            "mean": 17.073793494241855,
+            "p50": 16.554364,
+            "p90": 28.601143,
+            "p95": 32.647484,
+            "p99": 42.476074000000004
+          },
+          "statusCounts": {
+            "200": 18756
+          },
+          "resources": {
+            "cpuMs": 19889.752,
+            "windowMs": 10065,
+            "cpuPercentMean": 197.6130352707402,
+            "cpuPercentMax": 199.2954183266932,
+            "heapMbMean": 34.495703125,
+            "heapMbMax": 35.01171875,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 1.0604474301556834
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 10,
+            "warmup": true,
+            "name": "list directory (5000 entries)",
+            "operation": "listDirectory",
+            "params": {
+              "entries": 5000
+            }
+          },
+          "ok": 10,
+          "failed": 0,
+          "runsMs": [
+            82.4569079997018,
+            80.0356230000034,
+            75.79906899994239,
+            78.84900899976492,
+            79.23368600010872,
+            76.7565379999578,
+            78.54428400006145,
+            77.57831599982455,
+            76.27839499991387,
+            78.14602799993008
+          ],
+          "stats": {
+            "min": 75.79906899994239,
+            "max": 82.4569079997018,
+            "mean": 78.3677855999209,
+            "median": 78.34515599999577
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "200": 10
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 88.547,
+            "windowMs": 83,
+            "cpuPercentMean": 106.68313253012047,
+            "cpuPercentMax": 106.68313253012047,
+            "heapMbMean": 39.52734375,
+            "heapMbMax": 39.52734375,
+            "samples": 2
+          },
+          "cpuMsPerRun": 88.547
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 10,
+            "warmup": true,
+            "name": "list directory (50000 entries)",
+            "operation": "listDirectory",
+            "params": {
+              "entries": 50000
+            }
+          },
+          "ok": 10,
+          "failed": 0,
+          "runsMs": [
+            845.5891420003027,
+            846.5827709999867,
+            824.5351919997483,
+            843.1083920001984,
+            830.2688609999605,
+            850.4644089997746,
+            823.4572270000353,
+            837.7160910000093,
+            828.0859240000136,
+            869.9416000000201
+          ],
+          "stats": {
+            "min": 823.4572270000353,
+            "max": 869.9416000000201,
+            "mean": 839.9749609000049,
+            "median": 840.4122415001038
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "200": 10
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 945.432,
+            "windowMs": 876,
+            "cpuPercentMean": 107.92602739726027,
+            "cpuPercentMax": 117.25375494071146,
+            "heapMbMean": 77.5,
+            "heapMbMax": 112.03125,
+            "samples": 5
+          },
+          "cpuMsPerRun": 945.432
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "download file (4 KiB)",
+            "operation": "fileContents",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            },
+            "params": {
+              "file": "small"
+            }
+          },
+          "ok": 222038,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10002.475677,
+          "throughput": 22198.304416831626,
+          "latency": {
+            "min": 0.081342,
+            "max": 8.665136,
+            "mean": 1.4391778997964226,
+            "p50": 1.207741,
+            "p90": 2.813739,
+            "p95": 3.4997269999999996,
+            "p99": 5.399595
+          },
+          "statusCounts": {
+            "200": 222038
+          },
+          "resources": {
+            "cpuMs": 18643.924,
+            "windowMs": 10093,
+            "cpuPercentMean": 184.72133161597145,
+            "cpuPercentMax": 191.72440476190476,
+            "heapMbMean": 35.88095238095238,
+            "heapMbMax": 36.5234375,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 0.08396726686423044
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "download file (8 MiB)",
+            "operation": "fileContents",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 8,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 1319,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10052.208602,
+          "throughput": 131.2149451154018,
+          "latency": {
+            "min": 13.295444999999999,
+            "max": 180.353816,
+            "mean": 60.80470394389688,
+            "p50": 58.410236999999995,
+            "p90": 90.215093,
+            "p95": 101.971674,
+            "p99": 122.99731
+          },
+          "statusCounts": {
+            "200": 1319
+          },
+          "resources": {
+            "cpuMs": 18997.491,
+            "windowMs": 10076,
+            "cpuPercentMean": 188.54199086939263,
+            "cpuPercentMax": 194.0390099009901,
+            "heapMbMean": 33.0314453125,
+            "heapMbMax": 35.62890625,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 14.402949962092496
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "chmod file",
+            "operation": "chmod",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 301254,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10005.333331,
+          "throughput": 30109.34169145674,
+          "latency": {
+            "min": 0.069117,
+            "max": 34.298045,
+            "mean": 1.0606397846767206,
+            "p50": 0.853475,
+            "p90": 1.6365049999999999,
+            "p95": 2.2418709999999997,
+            "p99": 5.902412
+          },
+          "statusCounts": {
+            "204": 301254
+          },
+          "resources": {
+            "cpuMs": 18748.701,
+            "windowMs": 10122,
+            "cpuPercentMean": 185.22723770005928,
+            "cpuPercentMax": 191.03359840954275,
+            "heapMbMean": 35.05394345238095,
+            "heapMbMax": 35.66796875,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 0.06223552550339581
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 100 MiB tree (tar.gz)",
+            "operation": "compress",
+            "params": {
+              "tree": "100m",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            202.59366500005126,
+            200.37086000014096,
+            202.9324210002087,
+            201.85370299965143,
+            204.5503969998099
+          ],
+          "stats": {
+            "min": 200.37086000014096,
+            "max": 204.5503969998099,
+            "mean": 202.46020919997244,
+            "median": 202.59366500005126
+          },
+          "bytes": 104660992,
+          "mbPerSec": 492.6733518541892,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 210.594,
+            "windowMs": 205,
+            "cpuPercentMean": 102.72878048780487,
+            "cpuPercentMax": 102.72878048780487,
+            "heapMbMean": 39.0546875,
+            "heapMbMax": 39.0546875,
+            "samples": 2
+          },
+          "cpuMsPerRun": 210.594
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 1 GiB tree (tar.gz)",
+            "operation": "compress",
+            "params": {
+              "tree": "1g",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            2032.1549519998953,
+            2036.1302789999172,
+            2033.322461000178,
+            2038.757284999825,
+            2037.8056540000252
+          ],
+          "stats": {
+            "min": 2032.1549519998953,
+            "max": 2038.757284999825,
+            "mean": 2035.6341261999683,
+            "median": 2036.1302789999172
+          },
+          "bytes": 1073774592,
+          "mbPerSec": 502.9301221840145,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 2142.846,
+            "windowMs": 2038,
+            "cpuPercentMean": 105.14455348380764,
+            "cpuPercentMax": 107.2193675889328,
+            "heapMbMean": 67.57508680555556,
+            "heapMbMax": 69.08203125,
+            "samples": 10
+          },
+          "cpuMsPerRun": 2142.846
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 50k small files tree (tar.gz)",
+            "operation": "compress",
+            "params": {
+              "tree": "many",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            1478.8130230000243,
+            1506.711707000155,
+            1558.9728590003215,
+            1467.7330689998344,
+            1472.3529789997265
+          ],
+          "stats": {
+            "min": 1467.7330689998344,
+            "max": 1558.9728590003215,
+            "mean": 1496.9167274000124,
+            "median": 1478.8130230000243
+          },
+          "bytes": 12800000,
+          "mbPerSec": 8.254614383389697,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 1657.642,
+            "windowMs": 1482,
+            "cpuPercentMean": 111.85168690958164,
+            "cpuPercentMax": 115.46916996047432,
+            "heapMbMean": 89.04036458333333,
+            "heapMbMax": 94.85546875,
+            "samples": 7
+          },
+          "cpuMsPerRun": 1657.642
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 100 MiB tree (zip)",
+            "operation": "compress",
+            "params": {
+              "tree": "100m",
+              "format": "zip"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            87.32873099995777,
+            84.27552899997681,
+            85.70057900017127,
+            83.55409199977294,
+            85.78864399995655
+          ],
+          "stats": {
+            "min": 83.55409199977294,
+            "max": 87.32873099995777,
+            "mean": 85.32951499996707,
+            "median": 85.70057900017127
+          },
+          "bytes": 104660992,
+          "mbPerSec": 1164.6654102512016,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 90.511,
+            "windowMs": 88,
+            "cpuPercentMean": 102.85340909090908,
+            "cpuPercentMax": 102.85340909090908,
+            "heapMbMean": 37.46875,
+            "heapMbMax": 37.46875,
+            "samples": 2
+          },
+          "cpuMsPerRun": 90.511
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 100 MiB archive (tar.gz)",
+            "operation": "decompress",
+            "params": {
+              "tree": "100m",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            593.5059640002437,
+            501.078674999997,
+            504.14806499984115,
+            496.5045799999498,
+            503.1665169997141
+          ],
+          "stats": {
+            "min": 496.5045799999498,
+            "max": 593.5059640002437,
+            "mean": 519.6807601999492,
+            "median": 503.1665169997141
+          },
+          "bytes": 104660992,
+          "mbPerSec": 198.36872412568883,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 315.908,
+            "windowMs": 510,
+            "cpuPercentMean": 61.94274509803922,
+            "cpuPercentMax": 65.5,
+            "heapMbMean": 33.471354166666664,
+            "heapMbMax": 33.47265625,
+            "samples": 4
+          },
+          "cpuMsPerRun": 315.908
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 1 GiB archive (tar.gz)",
+            "operation": "decompress",
+            "params": {
+              "tree": "1g",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            6895.545543999877,
+            6932.743263000157,
+            6890.705039999913,
+            6858.119427999947,
+            6868.63407399971
+          ],
+          "stats": {
+            "min": 6858.119427999947,
+            "max": 6932.743263000157,
+            "mean": 6889.149469799921,
+            "median": 6890.705039999913
+          },
+          "bytes": 1073774592,
+          "mbPerSec": 148.61051867052677,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 3141.332,
+            "windowMs": 6914,
+            "cpuPercentMean": 45.43436505640729,
+            "cpuPercentMax": 105.32648221343874,
+            "heapMbMean": 33.511160714285715,
+            "heapMbMax": 33.515625,
+            "samples": 29
+          },
+          "cpuMsPerRun": 3141.332
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 50k small files archive (tar.gz)",
+            "operation": "decompress",
+            "params": {
+              "tree": "many",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            4315.3248129999265,
+            4272.208684999961,
+            4343.43224899983,
+            4501.400177999865,
+            4501.361670000013
+          ],
+          "stats": {
+            "min": 4272.208684999961,
+            "max": 4501.400177999865,
+            "mean": 4386.745518999919,
+            "median": 4343.43224899983
+          },
+          "bytes": 12800000,
+          "mbPerSec": 2.8104573871990137,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 4528.658,
+            "windowMs": 4394,
+            "cpuPercentMean": 103.06458807464725,
+            "cpuPercentMax": 104.77559055118111,
+            "heapMbMean": 33.53515625,
+            "heapMbMax": 33.53515625,
+            "samples": 19
+          },
+          "cpuMsPerRun": 4528.658
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 100 MiB archive (zip)",
+            "operation": "decompress",
+            "params": {
+              "tree": "100m",
+              "format": "zip"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            582.1059520002455,
+            582.054572999943,
+            575.8585159997456,
+            573.8844989999197,
+            577.954530000221
+          ],
+          "stats": {
+            "min": 573.8844989999197,
+            "max": 582.1059520002455,
+            "mean": 578.3716140000149,
+            "median": 577.954530000221
+          },
+          "bytes": 104660992,
+          "mbPerSec": 172.6995720579642,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 301.309,
+            "windowMs": 584,
+            "cpuPercentMean": 51.59400684931508,
+            "cpuPercentMax": 61.3111111111111,
+            "heapMbMean": 34.40234375,
+            "heapMbMax": 34.40234375,
+            "samples": 4
+          },
+          "cpuMsPerRun": 301.309
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 1 GiB archive (zip)",
+            "operation": "decompress",
+            "params": {
+              "tree": "1g",
+              "format": "zip"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            7054.070666000247,
+            7042.629637000151,
+            7005.8242079997435,
+            7080.987737999763,
+            6958.634041999932
+          ],
+          "stats": {
+            "min": 6958.634041999932,
+            "max": 7080.987737999763,
+            "mean": 7028.429258199967,
+            "median": 7042.629637000151
+          },
+          "bytes": 1073774592,
+          "mbPerSec": 145.40467166127908,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 3214.541,
+            "windowMs": 7063,
+            "cpuPercentMean": 45.51240266175846,
+            "cpuPercentMax": 108.2411067193676,
+            "heapMbMean": 47.33775111607143,
+            "heapMbMax": 47.71875,
+            "samples": 29
+          },
+          "cpuMsPerRun": 3214.541
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "delete 100 MiB tree",
+            "operation": "deleteTree",
+            "params": {
+              "tree": "100m"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            324.80592299997807,
+            355.23844299977645,
+            353.161366999615,
+            335.3623310001567,
+            462.09499399969354
+          ],
+          "stats": {
+            "min": 324.80592299997807,
+            "max": 462.09499399969354,
+            "mean": 366.1326115998439,
+            "median": 353.161366999615
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 65.075,
+            "windowMs": 355,
+            "cpuPercentMean": 18.33098591549296,
+            "cpuPercentMax": 19.62718446601942,
+            "heapMbMean": 42.4765625,
+            "heapMbMax": 42.4765625,
+            "samples": 3
+          },
+          "cpuMsPerRun": 65.075
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "delete 1 GiB tree",
+            "operation": "deleteTree",
+            "params": {
+              "tree": "1g"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            4050.061792000197,
+            3599.2198120001704,
+            3534.999826999847,
+            3596.7847579997033,
+            3406.4197739996016
+          ],
+          "stats": {
+            "min": 3406.4197739996016,
+            "max": 4050.061792000197,
+            "mean": 3637.497192599904,
+            "median": 3596.7847579997033
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 684.75,
+            "windowMs": 3599,
+            "cpuPercentMean": 19.026118366212838,
+            "cpuPercentMax": 37.51864406779661,
+            "heapMbMean": 34.3671875,
+            "heapMbMax": 34.3671875,
+            "samples": 16
+          },
+          "cpuMsPerRun": 684.75
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "delete 50k small files tree",
+            "operation": "deleteTree",
+            "params": {
+              "tree": "many"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            8679.749722000211,
+            8593.255762999877,
+            8979.01336500002,
+            8255.715031999629,
+            7979.563761999831
+          ],
+          "stats": {
+            "min": 7979.563761999831,
+            "max": 8979.01336500002,
+            "mean": 8497.459528799915,
+            "median": 8593.255762999877
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 1507.623,
+            "windowMs": 8596,
+            "cpuPercentMean": 17.53865751512331,
+            "cpuPercentMax": 20.588932806324113,
+            "heapMbMean": 34.3821231617647,
+            "heapMbMax": 34.3828125,
+            "samples": 35
+          },
+          "cpuMsPerRun": 1507.623
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "upload file (256 MiB)",
+            "operation": "writeFile"
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            1733.764429999981,
+            1772.2108299997635,
+            1792.8213329999708,
+            1711.5822199997492,
+            1693.7026639999822
+          ],
+          "stats": {
+            "min": 1693.7026639999822,
+            "max": 1792.8213329999708,
+            "mean": 1740.8162953998894,
+            "median": 1733.764429999981
+          },
+          "bytes": 268435456,
+          "mbPerSec": 147.65558432872152,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 231.816,
+            "windowMs": 1736,
+            "cpuPercentMean": 13.353456221198156,
+            "cpuPercentMax": 82.24341085271317,
+            "heapMbMean": 34.3828125,
+            "heapMbMax": 34.3828125,
+            "samples": 7
+          },
+          "cpuMsPerRun": 231.816
+        }
+      ]
+    },
+    {
+      "limit": {
+        "cpus": 4
+      },
+      "startupMs": 871.8700019996613,
+      "idle": {
+        "cpuMs": 0,
+        "windowMs": 3003,
+        "cpuPercentMean": 0,
+        "cpuPercentMax": 0,
+        "heapMbMean": 35.171875,
+        "heapMbMax": 35.171875,
+        "samples": 7
+      },
+      "results": [
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "system info",
+            "operation": "system",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 6010,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10041.490898,
+          "throughput": 598.5167004629794,
+          "latency": {
+            "min": 12.468183000000002,
+            "max": 162.187579,
+            "mean": 53.441289268053254,
+            "p50": 52.112744,
+            "p90": 74.259011,
+            "p95": 81.733105,
+            "p99": 96.09911100000001
+          },
+          "statusCounts": {
+            "200": 6010
+          },
+          "resources": {
+            "cpuMs": 4633.35,
+            "windowMs": 10082,
+            "cpuPercentMean": 45.95665542551082,
+            "cpuPercentMax": 48.5337231968811,
+            "heapMbMean": 35.1064453125,
+            "heapMbMax": 36.6640625,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 0.7709400998336107
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "list directory (50 entries)",
+            "operation": "listDirectory",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            },
+            "params": {
+              "entries": 50
+            }
+          },
+          "ok": 25455,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10013.519105,
+          "throughput": 2542.063357854851,
+          "latency": {
+            "min": 0.934852,
+            "max": 87.442645,
+            "mean": 12.577119648320574,
+            "p50": 10.785314000000001,
+            "p90": 26.387352,
+            "p95": 31.852038999999998,
+            "p99": 43.768885
+          },
+          "statusCounts": {
+            "200": 25455
+          },
+          "resources": {
+            "cpuMs": 35524.371,
+            "windowMs": 10062,
+            "cpuPercentMean": 353.0547704233751,
+            "cpuPercentMax": 358.7049603174603,
+            "heapMbMean": 36.6576171875,
+            "heapMbMax": 37.9765625,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 1.3955753682969947
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 10,
+            "warmup": true,
+            "name": "list directory (5000 entries)",
+            "operation": "listDirectory",
+            "params": {
+              "entries": 5000
+            }
+          },
+          "ok": 10,
+          "failed": 0,
+          "runsMs": [
+            76.82516199955717,
+            78.6595509997569,
+            81.4380419999361,
+            73.84787299996242,
+            78.05128599982709,
+            78.88289499981329,
+            77.04974899999797,
+            71.93773900019005,
+            71.27478599967435,
+            78.26224599964917
+          ],
+          "stats": {
+            "min": 71.27478599967435,
+            "max": 81.4380419999361,
+            "mean": 76.62293289983646,
+            "median": 77.55051749991253
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "200": 10
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 89.456,
+            "windowMs": 81,
+            "cpuPercentMean": 110.43950617283951,
+            "cpuPercentMax": 110.43950617283951,
+            "heapMbMean": 41.109375,
+            "heapMbMax": 41.109375,
+            "samples": 2
+          },
+          "cpuMsPerRun": 89.456
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 10,
+            "warmup": true,
+            "name": "list directory (50000 entries)",
+            "operation": "listDirectory",
+            "params": {
+              "entries": 50000
+            }
+          },
+          "ok": 10,
+          "failed": 0,
+          "runsMs": [
+            810.9969529998489,
+            824.6692119999789,
+            820.8421600000001,
+            808.0994990002364,
+            821.8938500001095,
+            831.2133109997958,
+            800.2759110000916,
+            813.2221590001136,
+            799.6487859999761,
+            791.0810940000229
+          ],
+          "stats": {
+            "min": 791.0810940000229,
+            "max": 831.2133109997958,
+            "mean": 812.1942935000174,
+            "median": 812.1095559999812
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "200": 10
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 946.791,
+            "windowMs": 850,
+            "cpuPercentMean": 111.38717647058824,
+            "cpuPercentMax": 120.84940711462451,
+            "heapMbMean": 82.501953125,
+            "heapMbMax": 103.62890625,
+            "samples": 5
+          },
+          "cpuMsPerRun": 946.791
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "download file (4 KiB)",
+            "operation": "fileContents",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            },
+            "params": {
+              "file": "small"
+            }
+          },
+          "ok": 252596,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10002.160955000001,
+          "throughput": 25254.142693407593,
+          "latency": {
+            "min": 0.09381400000000001,
+            "max": 11.072073999999999,
+            "mean": 1.2648683932168556,
+            "p50": 1.094665,
+            "p90": 2.3439,
+            "p95": 2.944926,
+            "p99": 4.345961
+          },
+          "statusCounts": {
+            "200": 252596
+          },
+          "resources": {
+            "cpuMs": 24410.958,
+            "windowMs": 10116,
+            "cpuPercentMean": 241.31037959667853,
+            "cpuPercentMax": 248.85654761904763,
+            "heapMbMean": 37.57421875,
+            "heapMbMax": 39.640625,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 0.09664031892824905
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "download file (8 MiB)",
+            "operation": "fileContents",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 8,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 1681,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10023.846375,
+          "throughput": 167.70009606217653,
+          "latency": {
+            "min": 16.994988,
+            "max": 108.70863,
+            "mean": 47.641383757287336,
+            "p50": 46.641071,
+            "p90": 65.20101100000001,
+            "p95": 70.398746,
+            "p99": 83.155586
+          },
+          "statusCounts": {
+            "200": 1681
+          },
+          "resources": {
+            "cpuMs": 24775.76,
+            "windowMs": 10048,
+            "cpuPercentMean": 246.57404458598725,
+            "cpuPercentMax": 258.0222664015905,
+            "heapMbMean": 33.3861328125,
+            "heapMbMax": 35.01171875,
+            "samples": 21
+          },
+          "cpuMsPerRequest": 14.738703152885186
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "chmod file",
+            "operation": "chmod",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 322780,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10005.986326,
+          "throughput": 32258.688897192882,
+          "latency": {
+            "min": 0.069869,
+            "max": 10.361711,
+            "mean": 0.9898372415329572,
+            "p50": 0.853041,
+            "p90": 1.792026,
+            "p95": 2.259735,
+            "p99": 3.4610600000000002
+          },
+          "statusCounts": {
+            "204": 322780
+          },
+          "resources": {
+            "cpuMs": 23312.37,
+            "windowMs": 10109,
+            "cpuPercentMean": 230.61005045009395,
+            "cpuPercentMax": 236.2277777777778,
+            "heapMbMean": 37.55933779761905,
+            "heapMbMax": 39.53515625,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 0.07222371274552326
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 100 MiB tree (tar.gz)",
+            "operation": "compress",
+            "params": {
+              "tree": "100m",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            203.8585810000077,
+            203.44277200009674,
+            201.67026899987832,
+            202.10750100016594,
+            203.28128000022843
+          ],
+          "stats": {
+            "min": 201.67026899987832,
+            "max": 203.8585810000077,
+            "mean": 202.87208060007544,
+            "median": 203.28128000022843
+          },
+          "bytes": 104660992,
+          "mbPerSec": 491.00684529282694,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 218.154,
+            "windowMs": 206,
+            "cpuPercentMean": 105.89999999999999,
+            "cpuPercentMax": 105.89999999999999,
+            "heapMbMean": 39.39453125,
+            "heapMbMax": 39.39453125,
+            "samples": 2
+          },
+          "cpuMsPerRun": 218.154
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 1 GiB tree (tar.gz)",
+            "operation": "compress",
+            "params": {
+              "tree": "1g",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            2034.5735300001688,
+            2045.6004409999587,
+            2041.1138189998455,
+            2019.4512289999984,
+            2022.94989000028
+          ],
+          "stats": {
+            "min": 2019.4512289999984,
+            "max": 2045.6004409999587,
+            "mean": 2032.7377818000502,
+            "median": 2034.5735300001688
+          },
+          "bytes": 1073774592,
+          "mbPerSec": 503.31493794668353,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 2155.997,
+            "windowMs": 2037,
+            "cpuPercentMean": 105.84177712322041,
+            "cpuPercentMax": 109.83557312252965,
+            "heapMbMean": 69.92751736111111,
+            "heapMbMax": 71.1484375,
+            "samples": 10
+          },
+          "cpuMsPerRun": 2155.997
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 50k small files tree (tar.gz)",
+            "operation": "compress",
+            "params": {
+              "tree": "many",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            1450.6462950003333,
+            1453.2173850000836,
+            1435.4610069999471,
+            1453.214281000197,
+            1441.1693590003997
+          ],
+          "stats": {
+            "min": 1435.4610069999471,
+            "max": 1453.2173850000836,
+            "mean": 1446.7416654001922,
+            "median": 1450.6462950003333
+          },
+          "bytes": 12800000,
+          "mbPerSec": 8.414891550112285,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 1639.822,
+            "windowMs": 1453,
+            "cpuPercentMean": 112.85767377838954,
+            "cpuPercentMax": 117.56166007905138,
+            "heapMbMean": 103.56119791666667,
+            "heapMbMax": 106.05078125,
+            "samples": 7
+          },
+          "cpuMsPerRun": 1639.822
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "compress 100 MiB tree (zip)",
+            "operation": "compress",
+            "params": {
+              "tree": "100m",
+              "format": "zip"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            86.48592900019139,
+            85.56243300018832,
+            86.08705399977043,
+            85.52448400016874,
+            85.21996300015599
+          ],
+          "stats": {
+            "min": 85.21996300015599,
+            "max": 86.48592900019139,
+            "mean": 85.77597260009497,
+            "median": 85.56243300018832
+          },
+          "bytes": 104660992,
+          "mbPerSec": 1166.5458367667072,
+          "statusCounts": {
+            "200": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 94.31,
+            "windowMs": 88,
+            "cpuPercentMean": 107.17045454545455,
+            "cpuPercentMax": 107.17045454545455,
+            "heapMbMean": 40.328125,
+            "heapMbMax": 40.328125,
+            "samples": 2
+          },
+          "cpuMsPerRun": 94.31
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 100 MiB archive (tar.gz)",
+            "operation": "decompress",
+            "params": {
+              "tree": "100m",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            490.49742599995807,
+            497.33844699990004,
+            497.1198010002263,
+            495.50270299986005,
+            500.0941169997677
+          ],
+          "stats": {
+            "min": 490.49742599995807,
+            "max": 500.0941169997677,
+            "mean": 496.11049879994243,
+            "median": 497.1198010002263
+          },
+          "bytes": 104660992,
+          "mbPerSec": 200.781581822275,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 311.432,
+            "windowMs": 502,
+            "cpuPercentMean": 62.038247011952194,
+            "cpuPercentMax": 66.90160642570282,
+            "heapMbMean": 36.794921875,
+            "heapMbMax": 36.8125,
+            "samples": 3
+          },
+          "cpuMsPerRun": 311.432
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 1 GiB archive (tar.gz)",
+            "operation": "decompress",
+            "params": {
+              "tree": "1g",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            6982.3720749998465,
+            6897.801485000178,
+            6965.215939000249,
+            6861.872776999604,
+            6840.577225000132
+          ],
+          "stats": {
+            "min": 6840.577225000132,
+            "max": 6982.3720749998465,
+            "mean": 6909.5679002000015,
+            "median": 6897.801485000178
+          },
+          "bytes": 1073774592,
+          "mbPerSec": 148.4576284526074,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 3160.088,
+            "windowMs": 6918,
+            "cpuPercentMean": 45.67921364556231,
+            "cpuPercentMax": 108,
+            "heapMbMean": 36.83872767857143,
+            "heapMbMax": 37.14453125,
+            "samples": 29
+          },
+          "cpuMsPerRun": 3160.088
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 50k small files archive (tar.gz)",
+            "operation": "decompress",
+            "params": {
+              "tree": "many",
+              "format": "tar.gz"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            4321.11752899969,
+            4330.200821000151,
+            4314.560930000152,
+            4341.487040000036,
+            4326.386905000079
+          ],
+          "stats": {
+            "min": 4314.560930000152,
+            "max": 4341.487040000036,
+            "mean": 4326.750645000022,
+            "median": 4326.386905000079
+          },
+          "bytes": 12800000,
+          "mbPerSec": 2.8215301862836455,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 4565.373,
+            "windowMs": 4370,
+            "cpuPercentMean": 104.47077803203659,
+            "cpuPercentMax": 106.35415019762846,
+            "heapMbMean": 36.624348958333336,
+            "heapMbMax": 36.953125,
+            "samples": 19
+          },
+          "cpuMsPerRun": 4565.373
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 100 MiB archive (zip)",
+            "operation": "decompress",
+            "params": {
+              "tree": "100m",
+              "format": "zip"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            582.4506230000407,
+            575.2178859999403,
+            569.7509130002,
+            579.9218649999239,
+            582.4653709996492
+          ],
+          "stats": {
+            "min": 569.7509130002,
+            "max": 582.4653709996492,
+            "mean": 577.9613315999508,
+            "median": 579.9218649999239
+          },
+          "bytes": 104660992,
+          "mbPerSec": 172.11370362801048,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 310.824,
+            "windowMs": 585,
+            "cpuPercentMean": 53.13230769230769,
+            "cpuPercentMax": 62.971146245059295,
+            "heapMbMean": 37.154947916666664,
+            "heapMbMax": 37.20703125,
+            "samples": 4
+          },
+          "cpuMsPerRun": 310.824
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "decompress 1 GiB archive (zip)",
+            "operation": "decompress",
+            "params": {
+              "tree": "1g",
+              "format": "zip"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            7055.8089669998735,
+            7005.66724599991,
+            7005.8632630002685,
+            6418.4542000000365,
+            5825.239312000107
+          ],
+          "stats": {
+            "min": 5825.239312000107,
+            "max": 7055.8089669998735,
+            "mean": 6662.2065976000395,
+            "median": 7005.66724599991
+          },
+          "bytes": 1073774592,
+          "mbPerSec": 146.17183689172512,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 3153.077,
+            "windowMs": 7026,
+            "cpuPercentMean": 44.87727013948193,
+            "cpuPercentMax": 108.99604743083005,
+            "heapMbMean": 49.51674107142857,
+            "heapMbMax": 50.421875,
+            "samples": 29
+          },
+          "cpuMsPerRun": 3153.077
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "delete 100 MiB tree",
+            "operation": "deleteTree",
+            "params": {
+              "tree": "100m"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            392.2967710001394,
+            358.172069999855,
+            353.47835200000554,
+            355.21415400039405,
+            348.7756619998254
+          ],
+          "stats": {
+            "min": 348.7756619998254,
+            "max": 392.2967710001394,
+            "mean": 361.5874018000439,
+            "median": 355.21415400039405
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 73.785,
+            "windowMs": 358,
+            "cpuPercentMean": 20.610335195530723,
+            "cpuPercentMax": 20.767588932806326,
+            "heapMbMean": 37.0859375,
+            "heapMbMax": 37.0859375,
+            "samples": 3
+          },
+          "cpuMsPerRun": 73.785
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "delete 1 GiB tree",
+            "operation": "deleteTree",
+            "params": {
+              "tree": "1g"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            3999.7834330000915,
+            3668.376033999957,
+            3782.5199620006606,
+            4307.577824999578,
+            3949.5088410004973
+          ],
+          "stats": {
+            "min": 3668.376033999957,
+            "max": 4307.577824999578,
+            "mean": 3941.553219000157,
+            "median": 3949.5088410004973
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 743.261,
+            "windowMs": 3952,
+            "cpuPercentMean": 18.807211538461537,
+            "cpuPercentMax": 37.36217948717949,
+            "heapMbMean": 37.12060546875,
+            "heapMbMax": 37.296875,
+            "samples": 17
+          },
+          "cpuMsPerRun": 743.261
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "delete 50k small files tree",
+            "operation": "deleteTree",
+            "params": {
+              "tree": "many"
+            }
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            9131.45313199982,
+            8479.48234499991,
+            8098.282676000148,
+            8698.408079999499,
+            8971.90412800014
+          ],
+          "stats": {
+            "min": 8098.282676000148,
+            "max": 9131.45313199982,
+            "mean": 8675.906072199903,
+            "median": 8698.408079999499
+          },
+          "bytes": 0,
+          "mbPerSec": null,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 1506.227,
+            "windowMs": 8701,
+            "cpuPercentMean": 17.310964256981958,
+            "cpuPercentMax": 20.64621513944223,
+            "heapMbMean": 37.04609375,
+            "heapMbMax": 37.2734375,
+            "samples": 36
+          },
+          "cpuMsPerRun": 1506.227
+        },
+        {
+          "kind": "task",
+          "scenario": {
+            "kind": "task",
+            "auth": "authenticated",
+            "repetitions": 5,
+            "warmup": true,
+            "name": "upload file (256 MiB)",
+            "operation": "writeFile"
+          },
+          "ok": 5,
+          "failed": 0,
+          "runsMs": [
+            1610.0199040006846,
+            1597.0849159993231,
+            1578.2771649993956,
+            1566.8062530001625,
+            1563.6941579999402
+          ],
+          "stats": {
+            "min": 1563.6941579999402,
+            "max": 1610.0199040006846,
+            "mean": 1583.1764791999012,
+            "median": 1578.2771649993956
+          },
+          "bytes": 268435456,
+          "mbPerSec": 162.20218202301496,
+          "statusCounts": {
+            "204": 5
+          },
+          "failures": [],
+          "resources": {
+            "cpuMs": 238.838,
+            "windowMs": 1580,
+            "cpuPercentMean": 15.116329113924051,
+            "cpuPercentMax": 86.21789883268482,
+            "heapMbMean": 36.9765625,
+            "heapMbMax": 36.9765625,
+            "samples": 7
+          },
+          "cpuMsPerRun": 238.838
+        }
+      ]
+    }
+  ]
+}

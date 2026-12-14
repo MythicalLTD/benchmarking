@@ -2,26 +2,169 @@
   "target": "panel:pterodactyl",
   "kind": "panel",
   "version": "2.0.0",
-  "startedAt": "2026-12-13T13:20:56.583Z",
+  "startedAt": "2026-12-14T19:57:00.787Z",
   "notes": [
     "the cpu/memory limit and the resource samples cover the 'panel' container only: db, redis run unlimited and unmeasured, so panels that push work into them get that work for free in these numbers"
   ],
   "image": {
     "ref": "ghcr.io/pterodactyl/panel:latest",
-    "id": "sha256:f88b969dcb10f5017adc28191a96ebc1c5368961eca06f9d5093e4a5f857300d",
-    "sizeBytes": 116124508
+    "id": "sha256:f10a5fe30ff099dc3f74e46e6e1bb462bba6d2c2d5f3c60898684e7fbc67790f",
+    "sizeBytes": 116124760
   },
   "variants": [
     {
       "limit": {
         "cpus": 1
       },
-      "startupMs": 12845.014372999896,
+      "startupMs": 14822.319172999938,
       "idle": {
-        "cpuMs": 1.773,
+        "cpuMs": 1.564,
+        "windowMs": 3004,
+        "cpuPercentMean": 0.052063914780292944,
+        "cpuPercentMax": 0.23658051689860832,
+        "heapMbMean": 103.5546875,
+        "heapMbMax": 103.5546875,
+        "samples": 7
+      },
+      "results": [
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "settings (unauth)",
+            "operation": "health",
+            "auth": "unauthenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 567,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10576.494519,
+          "throughput": 53.60944488567743,
+          "latency": {
+            "min": 172.770074,
+            "max": 707.0987250000001,
+            "mean": 584.0429597213403,
+            "p50": 598.095476,
+            "p90": 686.079782,
+            "p95": 692.673711,
+            "p99": 702.160033
+          },
+          "statusCounts": {
+            "200": 567
+          },
+          "resources": {
+            "cpuMs": 10540.178,
+            "windowMs": 10586,
+            "cpuPercentMean": 99.56714528622709,
+            "cpuPercentMax": 103.78962075848304,
+            "heapMbMean": 138.810546875,
+            "heapMbMax": 139.21484375,
+            "samples": 23
+          },
+          "cpuMsPerRequest": 18.57965875481721
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "account (auth)",
+            "operation": "account",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 620,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10475.35512,
+          "throughput": 59.18653763023931,
+          "latency": {
+            "min": 74.585432,
+            "max": 690.5492330000001,
+            "mean": 530.0104816032255,
+            "p50": 514.052921,
+            "p90": 597.867979,
+            "p95": 601.420999,
+            "p99": 611.2582
+          },
+          "statusCounts": {
+            "200": 620
+          },
+          "resources": {
+            "cpuMs": 10496.637,
+            "windowMs": 10488,
+            "cpuPercentMean": 100.08235125858124,
+            "cpuPercentMax": 109.47813121272365,
+            "heapMbMean": 132.0438988095238,
+            "heapMbMax": 132.26953125,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 16.921252478415877
+        },
+        {
+          "kind": "load",
+          "scenario": {
+            "kind": "load",
+            "name": "list servers (auth)",
+            "operation": "listServers",
+            "auth": "authenticated",
+            "load": {
+              "concurrency": 32,
+              "durationMs": 10000,
+              "warmupMs": 1000
+            }
+          },
+          "ok": 567,
+          "ratelimited": 0,
+          "failed": 0,
+          "errored": 0,
+          "elapsedMs": 10496.690035,
+          "throughput": 54.01702804497456,
+          "latency": {
+            "min": 102.315213,
+            "max": 884.3214360000001,
+            "mean": 580.3759581975308,
+            "p50": 594.24396,
+            "p90": 689.460999,
+            "p95": 700.0119299999999,
+            "p99": 802.588238
+          },
+          "statusCounts": {
+            "200": 567
+          },
+          "resources": {
+            "cpuMs": 10514.975,
+            "windowMs": 10507,
+            "cpuPercentMean": 100.07590177976586,
+            "cpuPercentMax": 103.69284294234593,
+            "heapMbMean": 131.86253720238096,
+            "heapMbMax": 134.3359375,
+            "samples": 22
+          },
+          "cpuMsPerRequest": 18.535281559918932
+        }
+      ]
+    },
+    {
+      "limit": {
+        "cpus": 2
+      },
+      "startupMs": 14918.495269000065,
+      "idle": {
+        "cpuMs": 1.372,
         "windowMs": 3003,
-        "cpuPercentMean": 0.059040959040959046,
-        "cpuPercentMax": 0.2717131474103586,
+        "cpuPercentMean": 0.04568764568764569,
+        "cpuPercentMax": 0.20697211155378484,
         "heapMbMean": 103.56640625,
         "heapMbMax": 103.56640625,
         "samples": 7
@@ -40,34 +183,34 @@
               "warmupMs": 1000
             }
           },
-          "ok": 560,
+          "ok": 1180,
           "ratelimited": 0,
           "failed": 0,
           "errored": 0,
-          "elapsedMs": 10577.7851,
-          "throughput": 52.94113982330762,
+          "elapsedMs": 10263.785754,
+          "throughput": 114.96732572970267,
           "latency": {
-            "min": 77.75665599999999,
-            "max": 777.953447,
-            "mean": 589.4663586482139,
-            "p50": 599.94438,
-            "p90": 687.821038,
-            "p95": 694.989562,
-            "p99": 701.9695919999999
+            "min": 65.793756,
+            "max": 360.289707,
+            "mean": 274.8892426389831,
+            "p50": 285.325535,
+            "p90": 301.2292,
+            "p95": 305.76301900000004,
+            "p99": 314.022287
           },
           "statusCounts": {
-            "200": 560
+            "200": 1180
           },
           "resources": {
-            "cpuMs": 10573.208,
-            "windowMs": 10588,
-            "cpuPercentMean": 99.86029467321497,
-            "cpuPercentMax": 107.94155069582504,
-            "heapMbMean": 138.6837713068182,
-            "heapMbMax": 139.04296875,
-            "samples": 23
+            "cpuMs": 20504.561,
+            "windowMs": 10276,
+            "cpuPercentMean": 199.5383514986376,
+            "cpuPercentMax": 207.64711729622266,
+            "heapMbMean": 138.69866071428572,
+            "heapMbMax": 139.06640625,
+            "samples": 22
           },
-          "cpuMsPerRequest": 18.86956561295847
+          "cpuMsPerRequest": 17.372767913160285
         },
         {
           "kind": "load",
@@ -82,34 +225,34 @@
               "warmupMs": 1000
             }
           },
-          "ok": 611,
+          "ok": 1263,
           "ratelimited": 0,
           "failed": 0,
           "errored": 0,
-          "elapsedMs": 10488.512918,
-          "throughput": 58.254206747595674,
+          "elapsedMs": 10198.46409,
+          "throughput": 123.84217749400341,
           "latency": {
-            "min": 89.26988800000001,
-            "max": 693.152501,
-            "mean": 537.5579770147303,
-            "p50": 520.443697,
-            "p90": 600.125792,
-            "p95": 604.477092,
-            "p99": 677.829171
+            "min": 27.963393,
+            "max": 414.163165,
+            "mean": 256.12653427711797,
+            "p50": 266.294991,
+            "p90": 291.73519799999997,
+            "p95": 299.048878,
+            "p99": 358.126122
           },
           "statusCounts": {
-            "200": 611
+            "200": 1263
           },
           "resources": {
-            "cpuMs": 10482.661,
-            "windowMs": 10499,
-            "cpuPercentMean": 99.84437565482426,
-            "cpuPercentMax": 104.1958250497018,
-            "heapMbMean": 131.94791666666666,
-            "heapMbMax": 132.1484375,
+            "cpuMs": 20433.692,
+            "windowMs": 10209,
+            "cpuPercentMean": 200.1537075129787,
+            "cpuPercentMax": 221.1020134228188,
+            "heapMbMean": 129.77548363095238,
+            "heapMbMax": 131.75390625,
             "samples": 22
           },
-          "cpuMsPerRequest": 17.14641945942764
+          "cpuMsPerRequest": 16.175002175971297
         },
         {
           "kind": "load",
@@ -124,177 +267,34 @@
               "warmupMs": 1000
             }
           },
-          "ok": 543,
+          "ok": 1172,
           "ratelimited": 0,
           "failed": 0,
           "errored": 0,
-          "elapsedMs": 10503.914796000001,
-          "throughput": 51.69501186422229,
+          "elapsedMs": 10226.293177000001,
+          "throughput": 114.60653236853703,
           "latency": {
-            "min": 86.30545500000001,
-            "max": 897.8576929999999,
-            "mean": 607.325247913444,
-            "p50": 602.9897480000001,
-            "p90": 702.33213,
-            "p95": 783.005902,
-            "p99": 802.83497
+            "min": 38.662776,
+            "max": 416.858163,
+            "mean": 276.65469096757636,
+            "p50": 286.339829,
+            "p90": 309.345474,
+            "p95": 344.579421,
+            "p99": 374.159383
           },
           "statusCounts": {
-            "200": 543
+            "200": 1172
           },
           "resources": {
-            "cpuMs": 10547.596,
-            "windowMs": 10514,
-            "cpuPercentMean": 100.31953585695264,
-            "cpuPercentMax": 105.05638766519824,
-            "heapMbMean": 131.88857886904762,
-            "heapMbMax": 133.3984375,
+            "cpuMs": 20532.388,
+            "windowMs": 10238,
+            "cpuPercentMean": 200.550771635085,
+            "cpuPercentMax": 207.10818713450288,
+            "heapMbMean": 131.45479910714286,
+            "heapMbMax": 145.83203125,
             "samples": 22
           },
-          "cpuMsPerRequest": 19.41323836752566
-        }
-      ]
-    },
-    {
-      "limit": {
-        "cpus": 2
-      },
-      "startupMs": 13634.324472000008,
-      "idle": {
-        "cpuMs": 1.478,
-        "windowMs": 3003,
-        "cpuPercentMean": 0.04921744921744922,
-        "cpuPercentMax": 0.21928429423459245,
-        "heapMbMean": 103.5703125,
-        "heapMbMax": 103.5703125,
-        "samples": 7
-      },
-      "results": [
-        {
-          "kind": "load",
-          "scenario": {
-            "kind": "load",
-            "name": "settings (unauth)",
-            "operation": "health",
-            "auth": "unauthenticated",
-            "load": {
-              "concurrency": 32,
-              "durationMs": 10000,
-              "warmupMs": 1000
-            }
-          },
-          "ok": 1035,
-          "ratelimited": 0,
-          "failed": 0,
-          "errored": 0,
-          "elapsedMs": 10293.379419,
-          "throughput": 100.55006794848624,
-          "latency": {
-            "min": 55.829178,
-            "max": 399.438649,
-            "mean": 314.80600908212523,
-            "p50": 310.87778,
-            "p90": 364.212907,
-            "p95": 370.15614600000004,
-            "p99": 379.979668
-          },
-          "statusCounts": {
-            "200": 1035
-          },
-          "resources": {
-            "cpuMs": 20660.855,
-            "windowMs": 10304,
-            "cpuPercentMean": 200.51295613354037,
-            "cpuPercentMax": 218.97426160337554,
-            "heapMbMean": 138.78776041666666,
-            "heapMbMax": 139.05078125,
-            "samples": 22
-          },
-          "cpuMsPerRequest": 19.95727887346148
-        },
-        {
-          "kind": "load",
-          "scenario": {
-            "kind": "load",
-            "name": "account (auth)",
-            "operation": "account",
-            "auth": "authenticated",
-            "load": {
-              "concurrency": 32,
-              "durationMs": 10000,
-              "warmupMs": 1000
-            }
-          },
-          "ok": 1104,
-          "ratelimited": 0,
-          "failed": 0,
-          "errored": 0,
-          "elapsedMs": 10269.255823,
-          "throughput": 107.50535569747682,
-          "latency": {
-            "min": 59.603455,
-            "max": 467.85409500000003,
-            "mean": 294.3974842364131,
-            "p50": 296.646381,
-            "p90": 329.066958,
-            "p95": 359.617085,
-            "p99": 388.229228
-          },
-          "statusCounts": {
-            "200": 1104
-          },
-          "resources": {
-            "cpuMs": 20529.196,
-            "windowMs": 10280,
-            "cpuPercentMean": 199.70035019455253,
-            "cpuPercentMax": 205.3785714285714,
-            "heapMbMean": 130.1493675595238,
-            "heapMbMax": 132.0234375,
-            "samples": 22
-          },
-          "cpuMsPerRequest": 18.590703302735914
-        },
-        {
-          "kind": "load",
-          "scenario": {
-            "kind": "load",
-            "name": "list servers (auth)",
-            "operation": "listServers",
-            "auth": "authenticated",
-            "load": {
-              "concurrency": 32,
-              "durationMs": 10000,
-              "warmupMs": 1000
-            }
-          },
-          "ok": 1046,
-          "ratelimited": 0,
-          "failed": 0,
-          "errored": 0,
-          "elapsedMs": 10327.102397999999,
-          "throughput": 101.28688180748298,
-          "latency": {
-            "min": 76.078178,
-            "max": 472.45401300000003,
-            "mean": 311.18037299521995,
-            "p50": 306.625321,
-            "p90": 361.532291,
-            "p95": 370.565567,
-            "p99": 395.30086
-          },
-          "statusCounts": {
-            "200": 1046
-          },
-          "resources": {
-            "cpuMs": 20703.146,
-            "windowMs": 10339,
-            "cpuPercentMean": 200.24321501112294,
-            "cpuPercentMax": 215.52527472527473,
-            "heapMbMean": 130.72860863095238,
-            "heapMbMax": 131.8359375,
-            "samples": 22
-          },
-          "cpuMsPerRequest": 19.78781778960364
+          "cpuMsPerRequest": 17.51511134712841
         }
       ]
     },
@@ -302,14 +302,14 @@
       "limit": {
         "cpus": 4
       },
-      "startupMs": 18005.565348999924,
+      "startupMs": 10867.240232000011,
       "idle": {
-        "cpuMs": 1.555,
-        "windowMs": 3004,
-        "cpuPercentMean": 0.051764314247669765,
-        "cpuPercentMax": 0.23339960238568588,
-        "heapMbMean": 103.5703125,
-        "heapMbMax": 103.5703125,
+        "cpuMs": 1.572,
+        "windowMs": 3003,
+        "cpuPercentMean": 0.052347652347652346,
+        "cpuPercentMax": 0.23479125248508947,
+        "heapMbMean": 103.54296875,
+        "heapMbMax": 103.54296875,
         "samples": 7
       },
       "results": [
@@ -326,34 +326,34 @@
               "warmupMs": 1000
             }
           },
-          "ok": 1740,
+          "ok": 2045,
           "ratelimited": 0,
           "failed": 0,
           "errored": 0,
-          "elapsedMs": 10162.127418,
-          "throughput": 171.22398966558598,
+          "elapsedMs": 10139.010804,
+          "throughput": 201.69620484014231,
           "latency": {
-            "min": 36.750648,
-            "max": 276.20372799999996,
-            "mean": 185.48067077586225,
-            "p50": 184.854667,
-            "p90": 208.38709699999998,
-            "p95": 219.62594399999998,
-            "p99": 234.426945
+            "min": 37.482396,
+            "max": 253.04518999999996,
+            "mean": 157.7466427403426,
+            "p50": 156.669406,
+            "p90": 175.58416,
+            "p95": 183.49411800000001,
+            "p99": 201.01575599999998
           },
           "statusCounts": {
-            "200": 1740
+            "200": 2045
           },
           "resources": {
-            "cpuMs": 36138.845,
-            "windowMs": 10174,
-            "cpuPercentMean": 355.2078336937291,
-            "cpuPercentMax": 362.9861932938856,
-            "heapMbMean": 138.17857142857142,
-            "heapMbMax": 138.90234375,
+            "cpuMs": 36362.273,
+            "windowMs": 10150,
+            "cpuPercentMean": 358.24899507389165,
+            "cpuPercentMax": 368.3455268389662,
+            "heapMbMean": 138.10993303571428,
+            "heapMbMax": 139.13671875,
             "samples": 22
           },
-          "cpuMsPerRequest": 20.766424424522096
+          "cpuMsPerRequest": 17.778464407475166
         },
         {
           "kind": "load",
@@ -368,34 +368,34 @@
               "warmupMs": 1000
             }
           },
-          "ok": 1949,
+          "ok": 2228,
           "ratelimited": 0,
           "failed": 0,
           "errored": 0,
-          "elapsedMs": 10145.400219000001,
-          "throughput": 192.1067634522659,
+          "elapsedMs": 10136.540023,
+          "throughput": 219.79886578108764,
           "latency": {
-            "min": 38.381392,
-            "max": 262.503199,
-            "mean": 165.4914601082605,
-            "p50": 164.96814500000002,
-            "p90": 184.13464,
-            "p95": 193.330052,
-            "p99": 212.612623
+            "min": 31.967597,
+            "max": 195.671989,
+            "mean": 144.745824564183,
+            "p50": 144.534233,
+            "p90": 162.082754,
+            "p95": 167.420649,
+            "p99": 177.700455
           },
           "statusCounts": {
-            "200": 1949
+            "200": 2228
           },
           "resources": {
-            "cpuMs": 35641.597,
-            "windowMs": 10156,
-            "cpuPercentMean": 350.94128593934624,
-            "cpuPercentMax": 357.39761904761906,
-            "heapMbMean": 130.50799851190476,
-            "heapMbMax": 131.47265625,
+            "cpuMs": 35791.984,
+            "windowMs": 10147,
+            "cpuPercentMean": 352.7346407805262,
+            "cpuPercentMax": 359.0789264413519,
+            "heapMbMean": 130.0556175595238,
+            "heapMbMax": 131.171875,
             "samples": 22
           },
-          "cpuMsPerRequest": 18.28442268663161
+          "cpuMsPerRequest": 16.06224070184752
         },
         {
           "kind": "load",
@@ -410,34 +410,34 @@
               "warmupMs": 1000
             }
           },
-          "ok": 1796,
+          "ok": 2000,
           "ratelimited": 0,
           "failed": 0,
           "errored": 0,
-          "elapsedMs": 10155.644777,
-          "throughput": 176.84746162720182,
+          "elapsedMs": 10127.355512999999,
+          "throughput": 197.48492066193353,
           "latency": {
-            "min": 32.75036,
-            "max": 261.814255,
-            "mean": 179.6821828775058,
-            "p50": 178.642132,
-            "p90": 202.52920799999998,
-            "p95": 216.962174,
-            "p99": 241.288478
+            "min": 35.614825,
+            "max": 234.617289,
+            "mean": 161.0469367315003,
+            "p50": 160.337334,
+            "p90": 183.681073,
+            "p95": 194.51136,
+            "p99": 214.884829
           },
           "statusCounts": {
-            "200": 1796
+            "200": 2000
           },
           "resources": {
-            "cpuMs": 35258.595,
-            "windowMs": 10166,
-            "cpuPercentMean": 346.8285953177258,
-            "cpuPercentMax": 353.51829025844927,
-            "heapMbMean": 130.7875744047619,
-            "heapMbMax": 132.1640625,
+            "cpuMs": 35111.843,
+            "windowMs": 10138,
+            "cpuPercentMean": 346.33895245610574,
+            "cpuPercentMax": 354.2380198019802,
+            "heapMbMean": 130.97879464285714,
+            "heapMbMax": 137.9296875,
             "samples": 22
           },
-          "cpuMsPerRequest": 19.62880436515233
+          "cpuMsPerRequest": 17.5532679975025
         }
       ]
     }
